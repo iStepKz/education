@@ -6,36 +6,12 @@ import { Container } from "./ui/Container";
 const socialLinks = [
   {
     label: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/istep_kz/",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden>
         <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="1.5" />
         <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-      </svg>
-    ),
-  },
-  {
-    label: "Telegram",
-    href: "https://t.me",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden>
-        <path
-          d="M21 4L3 11l7 2 2 7 9-16z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden>
-        <rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 014 0v4M11 10v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -113,12 +89,14 @@ export function Footer() {
             &copy; {new Date().getFullYear()} ТОО «iStep». Все права защищены.
           </p>
           <div className="flex gap-6 text-sm text-slate-500">
-            <Link href="#" className="transition-colors hover:text-white">
+            <a
+              href="/politika-konfidencialnosti.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-white"
+            >
               Политика конфиденциальности
-            </Link>
-            <Link href="#" className="transition-colors hover:text-white">
-              Условия использования
-            </Link>
+            </a>
           </div>
         </div>
       </Container>

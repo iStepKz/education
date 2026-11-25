@@ -66,7 +66,7 @@ export function WhyUs() {
         <SectionHeader
           label="О нас"
           title="Почему выбирают iStep"
-          description="ТОО «iStep» — казахстанский центр обучения искусственному интеллекту, вайб-кодингу и цифровым навыкам для бизнеса. Проводим обучение для руководителей и сотрудников компаний в Астане и онлайн по Казахстану. Официальный сайт — istep.kz."
+          description="ТОО «iStep» — казахстанский центр обучения искусственному интеллекту, вайб-кодингу и цифровым навыкам для бизнеса. Проводим обучение для руководителей и сотрудников компаний в Астане и онлайн по всему миру."
         />
 
         <div className="grid gap-6 lg:grid-cols-4">
@@ -104,13 +104,12 @@ export function Corporate() {
                 Корпоративное обучение
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-slate-300">
-                Три направления: корпоративное обучение ИИ и вайб-кодингу, маркетинг и продвижение
-                (доступ к урокам по созданию Reels, продвижение, сайт и SEO), собственная LMS для
-                обучения сотрудников.
+                Три направления: корпоративное обучение ИИ и вайб-кодингу, создание сайта и приложений
+                с SEO, ИИ-ассистенты по запросу.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {["Обучение ИИ", "Digital Marketing", "LMS под ваш бренд", "Вайб-кодинг"].map(
+              {["Обучение ИИ", "Digital Marketing", "Вайб-кодинг", "ИИ-ассистенты"].map(
                 (item) => (
                   <div
                     key={item}
@@ -152,7 +151,7 @@ export function Team() {
       role: "Эксперт цифрового развития",
       focus: "Управление ИТ-проектами и бизнес-анализ",
       summary:
-        "ИТ-руководитель с более 15-летним опытом внедрения проектов в государственном секторе, здравоохранении и транспортной отрасли, включая международные ИТ-инициативы и менторство.",
+        "ИТ-руководитель с более 15-летним опытом внедрения проектов, включая международные ИТ-инициативы и менторство.",
       competencies: [
         "Project Management",
         "Business Analysis",
@@ -165,13 +164,14 @@ export function Team() {
         "Certified Reinvention Practitioner (CRP)",
         "Scrum Master",
         "Диплом Московского Государственного Университета",
+        "Выпускница международной программы «Болашак»",
       ],
     },
     {
       role: "Эксперт по бизнес-аналитике",
       focus: "Аналитика данных и автоматизация процессов",
       summary:
-        "Специалист по анализу данных, моделированию бизнес-процессов и автоматизации отчётности в транспортной и логистической отрасли. Опыт обучения сотрудников продвинутой работе с Excel и BI-инструментами.",
+        "Специалист с более чем 12-летним опытом работы: анализ данных, моделирование бизнес-процессов, автоматизация отчётности в транспортной и логистической отрасли и работа с нейросетями. Опыт обучения сотрудников продвинутой работе с Excel и BI-инструментами.",
       competencies: [
         "Business Analysis и BPMN/UML",
         "Power BI и Data Modeling",
@@ -181,7 +181,7 @@ export function Team() {
       certifications: [
         "ITIL 4 Foundation — IT Service Management",
         "Business Analysis Modeling Skills and Techniques",
-        "Power BI",
+        "Power BI и Excel",
         "Диплом Института Управления и Информационных Технологий РУТ",
       ],
     },
@@ -200,16 +200,12 @@ export function Team() {
           className="!mb-5 lg:!mb-6"
         />
 
-        <div className="mb-6 grid gap-4 sm:grid-cols-2">
+        <div className="mb-6">
           <div className="rounded-2xl border border-brand-teal/20 bg-brand-teal-light/40 px-6 py-4 text-center sm:px-8">
             <p className="text-xl font-bold text-brand-navy sm:text-2xl">&gt; 270</p>
             <p className="mt-1 text-sm text-brand-muted">
               сотрудников корпоративного сектора прошли обучение у нашей команды
             </p>
-          </div>
-          <div className="rounded-2xl border border-brand-blue/15 bg-brand-blue-light/40 px-6 py-4 text-center sm:px-8">
-            <p className="text-xl font-bold text-brand-navy sm:text-2xl">&gt; 1 000</p>
-            <p className="mt-1 text-sm text-brand-muted">частных слушателей программ iStep</p>
           </div>
         </div>
 
