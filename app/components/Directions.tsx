@@ -23,18 +23,13 @@ const services: Service[] = [
   {
     number: "01",
     title: "Обучение ИИ",
-    subtitle: "Корпоративный курс · 6 часов",
-    description:
-      "ИИ и вайб-кодинг для специалистов: инструменты, практика на задачах заказчика и прототипы рабочих решений.",
+    subtitle: "Корпоративный курс · 5–6 часов",
+    description: "ИИ и вайб-кодинг для специалистов: инструменты и практика на задачах компании.",
     features: [
-      "ChatGPT, Claude, Perplexity, NotebookLM, Gemini, Copilot, DeepL, Gamma",
-      "Codex и Claude Code для работы с файлами",
-      "Практика на согласованных кейсах заказчика",
-      "Вайб-кодинг: прототипы с Cursor AI (согласование с ИТ-службой)",
+      "ChatGPT, Claude, Copilot, Cursor AI и другие инструменты",
+      "Практика на кейсах заказчика и прототипы решений",
     ],
     prices: [{ amount: "от 80 000 ₸", note: "за 1 сотрудника онлайн, курс 5–6 часов" }],
-    footnote:
-      "Формат и расписание согласуем. Для практики — материалы, разрешённые заказчиком. Цена со скидкой при группе от 7 человек.",
     icon: "AI",
     color: "bg-brand-teal-light text-brand-teal",
   },
@@ -130,12 +125,12 @@ export function Directions() {
               )}
 
               {item.number === "01" && (
-                <p className="relative mt-4 border-t border-slate-100 pt-4">
+                <p className="relative mt-3">
                   <Link
                     href="/ai-vibe-coding-astana"
-                    className="text-sm font-semibold text-brand-blue transition-colors hover:text-brand-teal"
+                    className="text-xs font-semibold text-brand-blue transition-colors hover:text-brand-teal sm:text-sm"
                   >
-                    Подробнее: обучение ИИ и вайб-кодингу в Астане →
+                    Подробнее →
                   </Link>
                 </p>
               )}
