@@ -4,38 +4,34 @@ import { JsonLd } from "../components/JsonLd";
 import { dictionaries } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getOrganizationJsonLd, getOrganizationProviderReference } from "@/lib/organization-schema";
-import { SITE_URL } from "@/lib/site";
+import { alternates, pageMetadata } from "@/lib/seo";
+import { htmlLang } from "@/lib/i18n/types";
 
 const pagePath = "/ai-vibe-coding-astana";
-const pageUrl = `${SITE_URL}${pagePath}`;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = dictionaries[await getLocale()];
-
-  return {
-    title: {
-      absolute: t.meta.courseTitle,
-    },
+  const locale = await getLocale();
+  const t = dictionaries[locale];
+  return pageMetadata({
+    path: pagePath,
+    locale,
+    title: t.meta.courseTitle,
     description: t.meta.courseDescription,
-    alternates: {
-      canonical: pagePath,
-    },
-    openGraph: {
-      title: t.meta.courseTitle,
-      description: t.meta.courseDescription,
-      url: pageUrl,
-    },
-  };
+  });
 }
 
 export default async function AiVibeCodingAstanaPage() {
-  const course = dictionaries[await getLocale()].course;
+  const locale = await getLocale();
+  const course = dictionaries[locale].course;
+  const pageUrl = alternates(pagePath, locale).canonical;
 
   const courseJsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
     name: course.jsonLdName,
     description: course.jsonLdDescription,
+    url: pageUrl,
+    inLanguage: htmlLang[locale],
     provider: getOrganizationProviderReference(),
     hasCourseInstance: {
       "@type": "CourseInstance",
@@ -57,7 +53,7 @@ export default async function AiVibeCodingAstanaPage() {
 
   return (
     <>
-      <JsonLd data={getOrganizationJsonLd()} />
+      <JsonLd data={getOrganizationJsonLd(locale)} />
       <JsonLd data={courseJsonLd} />
       <CoursePage />
     </>

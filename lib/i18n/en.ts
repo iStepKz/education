@@ -3,11 +3,11 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   languageLabel: "Language",
   meta: {
-    homeTitle: "iStep — AI and vibe-coding training for business in Astana",
+    homeTitle: "iStep — AI, Vibe Coding, ITIL and Project Management Courses in Astana",
     homeDescription:
-      "AI courses in Astana and online: artificial intelligence and vibe-coding training for business. Corporate AI training in Kazakhstan for teams and managers.",
+      "AI and vibe coding courses in Astana: corporate training in ChatGPT, Cursor, ITIL and project management. In person and online across Kazakhstan and worldwide.",
     homeOgDescription:
-      "Artificial intelligence and vibe-coding training for employees and managers. Corporate programs in Astana and online worldwide.",
+      "AI and vibe coding courses in Astana: corporate training in ChatGPT, Cursor, ITIL and project management. In person and online across Kazakhstan and worldwide.",
     layoutDescription:
       "Artificial intelligence and vibe-coding training for employees and managers. Corporate programs in Astana and online worldwide.",
     courseTitle: "AI and vibe-coding courses in Astana — iStep",
@@ -105,42 +105,6 @@ export const en: Dictionary = {
       },
     ],
   },
-  scenarios: {
-    label: "Practice",
-    title: "Where AI can be applied",
-    description:
-      "Scenarios are refined with department heads. The employee checks the AI result against the source materials.",
-    department: "Department",
-    practice: "Practice scenario",
-    check: "What we check",
-    rows: [
-      {
-        department: "Accounting",
-        practice: "A bot that receives source documents and enters them into 1C automatically",
-        check: "Document completeness and whether the data in 1C matches",
-      },
-      {
-        department: "Procurement",
-        practice: "Comparing supplier offers against agreed criteria",
-        check: "Preparation time and table accuracy",
-      },
-      {
-        department: "Legal",
-        practice: "Contract and risk analysis, claims, and legal research",
-        check: "Source reliability and document quality",
-      },
-      {
-        department: "Sales",
-        practice: "A commercial proposal based on product and service data",
-        check: "How complete the proposal is and how many edits it needs",
-      },
-      {
-        department: "HR, training, and marketing",
-        practice: "Onboarding and product-learning materials, plus images and video for promotion",
-        check: "Material quality, preparation time, and fit to the brief",
-      },
-    ],
-  },
   corporate: {
     title: "Corporate training",
     description:
@@ -151,7 +115,7 @@ export const en: Dictionary = {
     label: "Expertise",
     title: "Trainers and mentors",
     description:
-      "The iStep team is made up of practicing IT specialists with international and national certificates and years of industry experience. Corporate trainers who adapt complex technology to business tasks and teach on real cases, in plain language.",
+      "The iStep team is made up of practicing specialists with international and national certificates and years of industry experience. Corporate trainers who adapt the training to business tasks and teach on real cases, in plain language.",
     stat: "corporate-sector employees have trained with our team",
     competencies: "Competencies",
     certifications: "Certificates and education",
@@ -210,6 +174,24 @@ export const en: Dictionary = {
           "Business Analysis Modeling Skills and Techniques",
           "Power BI and Excel",
           "Diploma of the Institute of Management and Information Technology, RUT",
+        ],
+      },
+      {
+        role: "HR expert",
+        focus: "HRD, HR business partnership, and HR analytics",
+        summary:
+          "Business trainer, HRD, and HR business partner with HR analytics practice. Delivers programs on people management, performance, teamwork, and organizational culture.",
+        competencies: [
+          "Human resource management",
+          "Performance management and KPI",
+          "HR analytics and Power BI",
+          "Team and change management",
+        ],
+        certifications: [
+          "MBA, Master of Business Administration — Almaty Management University",
+          "Accounting and audit, economist — Kazakh State Academy of Management",
+          "Transportation process management, engineer — Almaty Institute of Railway Transport Engineers",
+          "Business trainer, mentor, and career consultant",
         ],
       },
     ],
@@ -351,11 +333,12 @@ export const en: Dictionary = {
       "Format and schedule are agreed. Practice uses materials the client allows. A discounted price applies for a group of 7 or more.",
     teachersTitle: "Trainers",
     teachersDescription:
-      "iStep corporate trainers are practicing IT specialists with industry experience. Full profiles are on the home page.",
+      "iStep corporate trainers are practicing specialists with industry experience. Full profiles are on the home page.",
     teachers: [
       { role: "Corporate AI trainer", focus: "Data management and AI" },
       { role: "Digital development expert", focus: "IT project management and business analysis" },
       { role: "Business analysis expert", focus: "Data analytics and process automation" },
+      { role: "HR expert", focus: "HRD, HR business partnership, and HR analytics" },
     ],
     teachersLink: "See full trainer profiles →",
     faqTitle: "Common questions",

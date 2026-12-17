@@ -1,0 +1,427 @@
+.section {
+  --accent: #08756f;
+  --copy: #475569;
+  --line: #dbe4ee;
+  --space: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(3.75rem, 7vw, 6.5rem);
+  scroll-margin-top: 6rem;
+  color: var(--brand-navy);
+  overflow-wrap: anywhere;
+}
+
+.section h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.section h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.section :is(a, button):focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 4px;
+}
+
+.split,
+.trainingGrid,
+.plans,
+.experts {
+  display: grid;
+  gap: var(--space);
+}
+
+.label {
+  margin-bottom: 0.9rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.description {
+  color: var(--copy);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.training,
+.plans .recommended {
+  --accent: #68ebdb;
+  --copy: #d5e1f3;
+  --line: rgb(203 222 247 / 20%);
+  color: white;
+  background: radial-gradient(ellipse at 90% 0%, #143b65, transparent 64%), var(--brand-navy);
+}
+
+.training h2 {
+  max-width: 24ch;
+}
+
+.trainingGrid {
+  margin-top: var(--space);
+  align-items: center;
+}
+
+.timeline {
+  --marker: 2.25rem;
+  --gap: 1rem;
+}
+
+.timeline li {
+  position: relative;
+}
+
+.timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--marker) / 2);
+  top: calc(var(--marker) + 0.625rem);
+  bottom: -0.625rem;
+  border-left: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.timeline button {
+  display: grid;
+  grid-template-columns: var(--marker) 1fr 1rem;
+  align-items: center;
+  gap: var(--gap);
+  width: 100%;
+  padding-block: 0.625rem;
+  cursor: pointer;
+  text-align: left;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-weight: 600;
+}
+
+.timeline button span {
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  aspect-ratio: 1;
+  align-self: start;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--copy);
+}
+
+.timeline button:hover,
+.timeline button[aria-expanded="true"] {
+  color: var(--accent);
+}
+
+.timeline button[aria-expanded="true"] span {
+  color: var(--brand-navy);
+  background: var(--accent);
+}
+
+.timeline button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.timeline p {
+  padding: 0 1rem 1rem calc(var(--marker) + var(--gap));
+  line-height: 1.65;
+  color: var(--copy);
+}
+
+.checkList {
+  display: grid;
+  gap: 0.8rem 1.25rem;
+  color: var(--copy);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.checkList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.checkList svg {
+  flex: none;
+  width: 1.15rem;
+  margin-top: 0.12em;
+  color: var(--accent);
+}
+
+.benefits {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 4%);
+}
+
+.benefits .checkList {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  row-gap: 1.25rem;
+}
+
+.packages {
+  background: #f6f9fd;
+  text-align: center;
+}
+
+.plans {
+  margin-top: var(--space);
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.plans article {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.3vw, 2rem);
+  background-color: white;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 20px rgb(15 23 42 / 3%);
+}
+
+.plans .recommended {
+  background-color: var(--brand-navy);
+  box-shadow: 0 16px 40px rgb(15 42 81 / 14%);
+}
+
+.planName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.planName h3 {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.planName span {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgb(104 235 219 / 12%);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.price strong {
+  display: block;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.price p,
+.note {
+  margin-top: 0.4rem;
+  color: var(--copy);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.plans .checkList {
+  align-content: start;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.action {
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  padding: 0.875rem 1.25rem;
+  background: var(--brand-blue-light);
+  color: #0955ad;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.action:hover {
+  background: #d7eaff;
+}
+
+.recommended .action {
+  color: var(--brand-navy);
+  background: var(--accent);
+}
+
+.recommended .action:hover {
+  background: #a4f7ed;
+}
+
+.note {
+  max-width: 53rem;
+  margin: 1.75rem auto 0;
+  text-wrap: balance;
+}
+
+.experts {
+  gap: 2rem;
+  margin-top: var(--space);
+}
+
+.experts article {
+  border-top: 2px solid var(--brand-teal);
+  padding-top: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--copy);
+}
+
+.experts :is(h3, h4) {
+  color: var(--brand-navy);
+}
+
+.experts .focus {
+  margin: 0.5rem 0 1.25rem;
+  font-weight: 550;
+  color: var(--accent);
+}
+
+.experts h4 {
+  margin: 1.5rem 0 0.5rem;
+  font-weight: 650;
+}
+
+.experts ul {
+  display: grid;
+  gap: 0.35rem;
+  list-style: disc;
+  padding-left: 1.15rem;
+}
+
+.experts li::marker {
+  color: var(--brand-teal);
+}
+
+.about {
+  background: linear-gradient(125deg, #eff6ff, #f7fbfc);
+}
+
+.about .description {
+  margin-top: 1.5rem;
+}
+
+.divisions article {
+  display: flex;
+  gap: 1.125rem;
+}
+
+.divisions article + article {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.divisions svg {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--accent);
+}
+
+.divisions p {
+  margin-top: 0.4rem;
+  color: var(--copy);
+  line-height: 1.65;
+}
+
+.link {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.65rem;
+  color: #085ec2;
+  font-weight: 600;
+}
+
+.link::after {
+  content: "→";
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 35rem) {
+  .benefits .checkList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 7%;
+  }
+
+  .trainingGrid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .experts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .plans article {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+
+    .experts article {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
+
+@media (min-width: 72rem) {
+  .experts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline button,
+  .timeline button span,
+  .action {
+    transition: background-color 180ms, color 180ms;
+  }
+
+  .timeline button svg,
+  .link::after {
+    transition: transform 180ms;
+  }
+
+  .link:hover::after {
+    transform: translateX(0.25rem);
+  }
+}

@@ -4,12 +4,13 @@ import Link from "next/link";
 import { ContactForm } from "./ContactForm";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { withLocale } from "@/lib/seo";
 import { useI18n } from "./LocaleProvider";
 import { Container } from "./ui/Container";
 import { SectionHeader } from "./ui/SectionHeader";
 
 export function CoursePage() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const course = t.course;
 
   return (
@@ -33,7 +34,7 @@ export function CoursePage() {
                 {course.enroll}
               </Link>
               <Link
-                href="/"
+                href={withLocale("/", locale)}
                 className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-brand-navy transition-all hover:border-brand-blue/30"
               >
                 {course.allServices}
@@ -157,7 +158,7 @@ export function CoursePage() {
               align="left"
               className="!mb-8"
             />
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {course.teachers.map((person) => (
                 <article key={person.role} className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
                   <h3 className="font-bold text-brand-navy">{person.role}</h3>
@@ -166,7 +167,7 @@ export function CoursePage() {
               ))}
             </div>
             <p className="mt-6 text-sm text-brand-muted">
-              <Link href="/#team" className="font-semibold text-brand-blue hover:text-brand-teal">
+              <Link href={withLocale("/#team", locale)} className="font-semibold text-brand-blue hover:text-brand-teal">
                 {course.teachersLink}
               </Link>
             </p>

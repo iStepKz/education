@@ -69,15 +69,6 @@ export type Dictionary = {
       priceNote: string;
     }[];
   };
-  scenarios: {
-    label: string;
-    title: string;
-    description: string;
-    department: string;
-    practice: string;
-    check: string;
-    rows: { department: string; practice: string; check: string }[];
-  };
   corporate: {
     title: string;
     description: string;

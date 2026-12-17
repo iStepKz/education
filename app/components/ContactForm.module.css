@@ -1,0 +1,158 @@
+.section {
+  scroll-margin-top: 76px;
+  min-height: calc(100dvh - 76px);
+  padding-block: 1rem 1.5rem;
+}
+
+.card {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(100dvh - 76px - 2.5rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid #dce7f2;
+  border-radius: 1.75rem;
+  background: linear-gradient(125deg, #edf7ff, #f7fafa 55%, #e6faf9);
+}
+
+.form,
+.fields {
+  display: grid;
+  gap: 0.8rem 1rem;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--brand-navy);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.wide,
+.consent,
+.picker {
+  grid-column: 1 / -1;
+}
+
+.fields > label {
+  min-width: 0;
+  align-self: end;
+  font-weight: 500;
+}
+
+.fields label > :is(input:not([type="checkbox"]), select, textarea),
+.picker {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #b9c9db;
+  background: white;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.fields label > :is(input:not([type="checkbox"]), select, textarea) {
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.75rem;
+  text-overflow: ellipsis;
+}
+
+.form :focus-visible {
+  outline: 2px solid #0064c9;
+  outline-offset: 2px;
+}
+
+.form [aria-invalid="true"] {
+  outline: 2px solid #b91c1c;
+}
+
+.picker summary {
+  padding: 0.65rem 0.75rem;
+  border-radius: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.picker summary span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #006860;
+}
+
+.picker div {
+  max-height: 15rem;
+  overflow: auto;
+  padding: 0.25rem 0.75rem;
+  border-top: 1px solid #dce7f2;
+  font-size: 0.875rem;
+}
+
+.picker label,
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.picker label {
+  padding: 0.55rem 0;
+}
+
+.form input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  accent-color: #00766f;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 2rem;
+  background: #00766f;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #005f59;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+@media (min-width: 40rem) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fields label > :is(input:not([type="checkbox"]), select, textarea) {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .section {
+    padding-block: 1.25rem 1.75rem;
+  }
+
+  .card {
+    min-height: calc(100dvh - 76px - 3rem);
+    grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .form {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}

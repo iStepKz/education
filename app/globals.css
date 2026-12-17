@@ -26,6 +26,26 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor offset comes from each section's scroll-margin, not from both. */
+  scroll-padding-top: 0;
+}
+
+button:not(:disabled), summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #0369a1;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, html.scroll-smooth { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 
 body {

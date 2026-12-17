@@ -1,0 +1,107 @@
+import type { DemoCopy } from "./ru";
+
+export const en: DemoCopy = {
+  title: "Examples of AI solutions",
+  mode: "Demo mode",
+  note: "All data is fictional. Changes are not saved.",
+  launch: "Try the demo",
+  reset: "Reset",
+  close: "Close",
+  gallery: {
+    crm: ["CRM", "Sales CRM", "Add a client, update a deal and see how 14 sales managers are tracking against their targets."],
+    legal: ["Contracts", "AI legal assistant", "Spot risks in a contract, compare revisions and draft a legal opinion for your team."],
+    mail: ["Email", "AI email assistant", "Prioritize your inbox and choose a tone for each draft reply."],
+    hr: ["HR", "HR assistant", "Turn a résumé into a candidate profile and prepare questions based on their experience."],
+    dashboard: ["Analytics", "Executive dashboard", "Compare sales across periods, check profits and track progress against targets."],
+    accounting: ["Accounting", "Source-document bot for 1C", "Receive an invoice, act or delivery note, check the extracted fields and enter the document in the training 1C ledger."],
+    assistant: ["Knowledge", "Enterprise AI assistant", "Ask about company policies and check the answer against its source."],
+    video: ["Video", "AI video and animation studio", "Choose a script, review the storyboard and play the film: the night studio or the istep.kz winter window."],
+  },
+  crm: {
+    manager: "Manager", client: "Client", status: "Status", amount: "Amount, ₸",
+    team: "Whole team", all: "All stages", add: "Add client",
+    stages: ["New", "Negotiating", "Won", "Lost"],
+    conversion: "Win rate", pipeline: "Deals by stage",
+    empty: "No deals at this stage", deals: "Deals",
+    hint: "The new client gets a fictional ID. Adding a client shows all stages.",
+  },
+  finance: {
+    target: "Target", actual: "Actual", kpi: "KPI · target attainment",
+    revenue: "Revenue", costs: "Expenses", profit: "Profit",
+    series: "Sales trend, thousand ₸", period: "Period",
+    periods: ["Week", "Month", "Half-year"],
+    labels: [
+      ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      ["1–7", "8–14", "15–21", "22–28", "29–30"],
+      ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    ],
+  },
+  legal: {
+    title: "Service agreement No. 07",
+    intro: "Studio A will design a catalog layout for Company B for 300,000 ₸.",
+    analyze: "Highlight risks", compare: "Compare revisions", draft: "Draft opinion",
+    original: "Original wording", proposal: "Proposed wording",
+    result: "Draft opinion", advice: "We recommend agreeing on the changes before signing.",
+    clauses: [
+      ["Payment", "The client pays upon acceptance.", "No payment deadline.", "The client pays within 5 business days of acceptance."],
+      ["Acceptance", "The client may request any revisions.", "Unlimited revisions.", "The fee covers two rounds of revisions within the brief."],
+      ["Liability", "The penalty is 2% of the fee for each day of delay.", "No cap on penalties.", "The penalty is 0.1% of the fee per day, capped at 10% of the fee."],
+    ],
+  },
+  mail: {
+    inbox: "Inbox", classify: "Classify and prioritize", reply: "Draft a reply",
+    draft: "Draft reply", tones: ["Formal", "Friendly"],
+    messages: [
+      ["Purchasing", "Invoice before noon", "Please confirm the amount on invoice 14 by noon so we can pay today.", "Finance", "High", "We confirm that invoice 14 totals 85,000 ₸. Please notify us upon payment.", "Thanks for checking! Yes, invoice 14 is for 85,000 ₸."],
+      ["Project team", "Prototype demo", "Would Thursday at 3 pm work for a prototype demo?", "Meetings", "Medium", "We confirm our attendance on Thursday at 3 pm. Please send an invitation.", "Thursday at 3 pm works perfectly. See you there!"],
+      ["Book club", "Book of the month", "Suggest a topic for our next book club meeting.", "Community", "Low", "We suggest discussing books about teamwork.", "Let’s read about building a close-knit team!"],
+    ],
+  },
+  hr: {
+    resume: "Résumé", candidate: "Candidate", parse: "Structure résumé",
+    fields: ["Role", "Experience", "Skills"], interview: "Prepare questions",
+    questions: "Interview questions",
+    profiles: [
+      ["I have three years of experience as an analyst. I automated weekly sales reports using SQL and Python.", "Analyst", "3 years", "SQL, Python, reporting", "How did you verify report accuracy after automation?", "What SQL query helped you find a sales discrepancy?"],
+      ["I have designed interfaces for five years. I built a design system in Figma and ran prototype tests.", "Product designer", "5 years", "Figma, design systems, UX testing", "How did you measure the design system’s value to your team?", "What changed after your latest prototype test?"],
+      ["I have coordinated projects for two years. I plan sprints in Jira and maintain a risk register.", "Project coordinator", "2 years", "Jira, Scrum, risk management", "What do you do when a task overruns a sprint?", "How do you prioritize risks for team discussions?"],
+    ],
+  },
+  accounting: {
+    inbox: "Incoming documents",
+    recognize: "Read the document",
+    confirm: "Confirm the date",
+    post: "Enter in 1C",
+    source: "Source document",
+    fields: "Extracted fields",
+    journal: "Training 1C journal",
+    posted: "Document entered",
+    ready: "The fields match. The document can be entered in the training 1C ledger.",
+    missing: "The document has no date. The bot will not enter it until the date is confirmed.",
+    note: "Training 1C. No data is sent anywhere.",
+    labels: ["Type", "Number", "Date", "Counterparty", "Amount", "VAT", "Account"],
+    documents: [
+      ["Invoice", "Invoice 18", "North Warehouse LLP", "18", "12.03.2026", "96,000 ₸", "10,286 ₸", "3310", "Goods receipt", "Invoice for office paper and folders."],
+      ["Act", "Act 04", "Luchik sole proprietor", "04", "", "45,000 ₸", "0 ₸", "7210", "Services", "Act for website support. The text has no date; the file name shows 08.03.2026."],
+      ["Delivery note", "Delivery note 27", "City Paper LLP", "27", "15.03.2026", "128,400 ₸", "13,757 ₸", "1330", "Goods", "Delivery note for A4 paper."],
+    ],
+  },
+  assistant: {
+    question: "Knowledge base question", placeholder: "How do I request leave?",
+    search: "Find answer", source: "Source", answer: "Answer", library: "Knowledge base",
+    missing: "No answer found. Choose an example or rephrase your question.",
+    docs: [
+      ["How do I request leave?", "leave vacation holiday time off", "Submit a request in the HR portal 10 business days in advance.", "Leave policy · § 2", "Employees must request leave via the HR portal at least 10 business days before it starts."],
+      ["How do I pay for training?", "train course pay budget learn", "Get manager approval for the course. The annual limit is 120,000 ₸.", "Staff development · § 4", "Each employee has up to 120,000 ₸ per year for training. Manager approval is required before payment."],
+      ["Where can I book a meeting room?", "meeting room book reserv", "Open the calendar and select an available room under Resources.", "Office guide · § 3", "Meeting rooms are booked in the Resources section of the company calendar, subject to availability."],
+    ],
+  },
+  video: {
+    script: "Script", character: "Character", storyboard: "Storyboard", play: "Play the film",
+    stop: "Stop", final: "Final scene", heroes: ["Ember"],
+    scripts: [
+      ["Night studio", "Our hero steps onto the set.", "The frames gather in the air.", "The film resolves into one scene."],
+      ["Winter window", "An istep.kz cup stands behind the frosted glass.", "A gloved hand reaches for the cup.", "The cup remains on the snowy windowsill."],
+    ],
+  },
+};

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo } from "react";
 import { dictionaries, htmlLang, type Dictionary, type Locale } from "@/lib/i18n";
 
 type LocaleContextValue = {
@@ -13,26 +13,19 @@ type LocaleContextValue = {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function LocaleProvider({
-  locale: initialLocale,
+  locale,
   children,
 }: {
   locale: Locale;
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const [locale, setLocaleState] = useState(initialLocale);
-
-  useEffect(() => {
-    setLocaleState(initialLocale);
-  }, [initialLocale]);
-
   const t = dictionaries[locale];
 
   useEffect(() => {
     document.documentElement.lang = htmlLang[locale];
-    const isCourse = window.location.pathname.startsWith("/ai-vibe-coding-astana");
-    document.title = isCourse ? t.meta.courseTitle : t.meta.homeTitle;
-  }, [locale, t]);
+    document.cookie = `istep-locale=${locale};path=/;max-age=31536000;SameSite=Lax`;
+  }, [locale]);
 
   const value = useMemo<LocaleContextValue>(
     () => ({
@@ -40,8 +33,16 @@ export function LocaleProvider({
       t,
       setLocale: (next) => {
         if (next === locale) return;
+        const url = new URL(window.location.href);
+        if (next === "ru") url.searchParams.delete("lang");
+        else url.searchParams.set("lang", htmlLang[next]);
+        const search = url.searchParams.toString();
+        const href = `${url.pathname}${search ? `?${search}` : ""}${url.hash}`;
+        const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
         document.cookie = `istep-locale=${next};path=/;max-age=31536000;SameSite=Lax`;
-        setLocaleState(next);
+        if (href !== current) router.replace(href, { scroll: false });
+        // Locale lives in a cookie and a request header, so the cached server tree
+        // must be refetched even when the visible URL changes.
         router.refresh();
       },
     }),

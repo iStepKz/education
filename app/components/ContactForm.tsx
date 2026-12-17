@@ -1,241 +1,232 @@
 "use client";
 
-import { type FormEvent, useId } from "react";
+import { type FormEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { getPrograms } from "@/lib/catalog";
+import { proposalCopy } from "@/lib/i18n/proposal";
+import { proposalMessage, proposalOptions } from "@/lib/proposal/message";
+import {
+  isChoice, limits, packages, policyUrl, policyVersion, validateProposal, type Proposal,
+} from "@/lib/proposal/validation";
 import { WHATSAPP_URL } from "@/lib/site";
 import { ContactDetails } from "./ContactDetails";
 import { useI18n } from "./LocaleProvider";
 import { WhatsAppIcon } from "./WhatsAppLink";
 import { Container } from "./ui/Container";
-
-const fieldClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-brand-navy outline-none transition-all placeholder:text-slate-400 focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10";
-const labelClass = "mb-1.5 block text-sm font-medium text-brand-navy";
+import { Form } from "./ui/Form";
+import { Input } from "./ui/Input";
+import { Select } from "./ui/Select";
+import styles from "./ContactForm.module.css";
 
 type ContactFormProps = {
   sectionId?: string;
+  initialProgram?: string;
 };
 
-export function ContactForm({ sectionId = "contact" }: ContactFormProps) {
+type FormError = keyof typeof proposalCopy.ru.errors;
+
+export function ContactForm({ sectionId = "contact", initialProgram }: ContactFormProps) {
   const { locale, t } = useI18n();
   const formId = useId();
+  const copy = proposalCopy[locale];
+  const options = proposalOptions(locale);
+  const catalog = useMemo(() => getPrograms(locale), [locale]);
+  const [programs, setPrograms] = useState<string[]>(() =>
+    catalog.filter(({ slug }) => slug === initialProgram).map(({ slug }) => slug),
+  );
+  const [service, setService] = useState("training");
+  const [plan, setPlan] = useState("");
+  const [error, setError] = useState<FormError | null>(null);
+  const [pending, setPending] = useState(false);
+  const [draft, setDraft] = useState<{ data: Proposal; validatedAt: string } | null>(null);
+  const active = useRef<AbortController | null>(null);
+  const training = service === "training";
+  const ready = draft !== null;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function fieldError(name: FormError) {
+    if (error !== name) return {};
+    return { "aria-invalid": true, "aria-describedby": `${formId}-error` } as const;
+  }
+
+  const invalidate = useCallback(() => {
+    active.current?.abort();
+    active.current = null;
+    setPending(false);
+    setDraft(null);
+    setError(null);
+  }, []);
+
+  useEffect(() => {
+    function selectProgram(event: Event) {
+      const slug = (event as CustomEvent<string>).detail;
+      if (!catalog.some((program) => program.slug === slug)) return;
+      invalidate();
+      setService("training");
+      setPrograms((selected) => selected.includes(slug) ? selected : [...selected, slug]);
+    }
+    function selectPackage(event: Event) {
+      const value = (event as CustomEvent<string>).detail;
+      if (!isChoice(packages, value)) return;
+      invalidate();
+      setService("training");
+      setPlan(value);
+    }
+    window.addEventListener("istep:program", selectProgram);
+    window.addEventListener("istep:package", selectPackage);
+    return () => {
+      window.removeEventListener("istep:program", selectProgram);
+      window.removeEventListener("istep:package", selectPackage);
+    };
+  }, [catalog, invalidate]);
+
+  useEffect(() => () => active.current?.abort(), []);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (active.current) return;
     const form = event.currentTarget;
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    const fields = new FormData(form);
+    const data = validateProposal({
+      ...Object.fromEntries(fields),
+      locale, service, policyVersion,
+      consent: fields.has("consent"),
+      programs: training ? programs : [],
+      package: training ? plan : "",
+      participants: fields.get("participants") ?? "",
+      format: fields.get("format") ?? "",
+    });
+    if (typeof data === "string") {
+      setError(data);
+      const field = form.elements.namedItem(data);
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
+    // A language switch only changes labels. Recheck the actual fields in case
+    // autofill changed them without firing a React change event.
+    if (draft && JSON.stringify(data) === JSON.stringify({ ...draft.data, locale })) {
+      const message = proposalMessage(data, draft.validatedAt);
+      window.location.assign(`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`);
       return;
     }
 
-    const data = new FormData(form);
-    const lines = [t.contact.messageTitle, ""];
-    const fields: { name: string; label: string }[] = [
-      { name: "name", label: t.contact.name },
-      { name: "phone", label: t.contact.phone },
-      { name: "email", label: t.contact.email },
-      { name: "service", label: t.contact.service },
-      { name: "participants", label: t.contact.participants },
-      { name: "aiLevel", label: t.contact.aiLevel },
-      { name: "format", label: t.contact.format },
-      { name: "comment", label: t.contact.comment },
-    ];
-
-    for (const field of fields) {
-      const value = String(data.get(field.name) ?? "").trim();
-      if (value) lines.push(`${field.label}: ${value}`);
+    const controller = new AbortController();
+    active.current = controller;
+    const timer = window.setTimeout(() => controller.abort(), 12000);
+    setError(null);
+    setDraft(null);
+    setPending(true);
+    try {
+      const response = await fetch("/api/proposal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: controller.signal,
+        redirect: "error",
+      });
+      if (!response.ok) {
+        if (response.status === 409) setError("duplicate");
+        else if (response.status === 429) setError("rate");
+        else setError(response.status >= 500 ? "network" : "invalid");
+        return;
+      }
+      const result = await response.json();
+      if (result.status !== "validated" || typeof result.validatedAt !== "string") {
+        setError("network");
+      } else if (active.current === controller) {
+        setDraft({ data, validatedAt: result.validatedAt });
+      }
+    } catch {
+      if (active.current === controller) setError("network");
+    } finally {
+      window.clearTimeout(timer);
+      if (active.current === controller) {
+        active.current = null;
+        setPending(false);
+      }
     }
-    lines.push(`${t.languageLabel}: ${locale === "en" ? "EN" : locale === "kz" ? "KZ" : "RU"}`);
-
-    const url = `${WHATSAPP_URL}?text=${encodeURIComponent(lines.join("\n"))}`;
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
-    if (!opened) window.location.href = url;
   }
 
   return (
-    <section id={sectionId} className="scroll-mt-32 py-20 lg:py-28">
+    <section id={sectionId} aria-labelledby={`${formId}-title`} className={styles.section}>
       <Container>
-        <div className="overflow-hidden rounded-[2rem] border border-slate-300 bg-slate-100 shadow-lg shadow-slate-200/80">
-          <div className="grid lg:grid-cols-[22rem_1fr]">
-            <div className="p-6 sm:p-8 lg:p-10">
-              <div className="mb-8 max-w-xl">
-                <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-teal">
-                  {t.contact.label}
-                </p>
-                <p className="text-lg font-normal leading-relaxed text-brand-muted">{t.contact.description}</p>
-              </div>
-
-              <ContactDetails />
-            </div>
-
-            <div className="border-t border-slate-300 bg-slate-200/70 p-6 sm:p-8 lg:border-t-0 lg:border-l lg:p-10">
-              <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor={`${formId}-name`} className={labelClass}>
-                    {t.contact.name}
-                  </label>
-                  <input
-                    id={`${formId}-name`}
-                    name="name"
-                    type="text"
-                    required
-                    placeholder={t.contact.namePlaceholder}
-                    className={fieldClass}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor={`${formId}-phone`} className={labelClass}>
-                    {t.contact.phone}
-                  </label>
-                  <input
-                    id={`${formId}-phone`}
-                    name="phone"
-                    type="tel"
-                    required
-                    placeholder="+7 (___) ___-__-__"
-                    className={fieldClass}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor={`${formId}-email`} className={labelClass}>
-                    {t.contact.email}
-                  </label>
-                  <input
-                    id={`${formId}-email`}
-                    name="email"
-                    type="email"
-                    placeholder="email@example.com"
-                    className={fieldClass}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor={`${formId}-service`} className={labelClass}>
-                    {t.contact.service}
-                  </label>
-                  <select
-                    id={`${formId}-service`}
-                    name="service"
-                    required
-                    defaultValue=""
-                    className={fieldClass}
-                  >
-                    <option value="" disabled>
-                      {t.contact.servicePlaceholder}
-                    </option>
-                    {t.contact.serviceOptions.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
+        <div className={styles.card}>
+          <header>
+            <h2 id={`${formId}-title`} className="text-2xl font-semibold tracking-tight text-brand-navy sm:text-3xl">
+              {copy.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">{copy.intro}</p>
+          </header>
+          <Form action="/api/proposal" method="post" noValidate onSubmit={handleSubmit} aria-labelledby={`${formId}-title`}
+            onChange={invalidate} aria-busy={pending} className={styles.form}>
+            <fieldset disabled={pending} className={styles.fields}>
+              <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
+              <Input label={t.contact.name} name="name" autoComplete="name" required maxLength={limits.name}
+                placeholder={t.contact.namePlaceholder} {...fieldError("name")} />
+              <Input label={copy.company} name="company" autoComplete="organization" maxLength={limits.company} />
+              <Input label={t.contact.phone} type="tel" name="phone" autoComplete="tel" required maxLength={limits.phone}
+                placeholder="+7 (___) ___-__-__" {...fieldError("phone")} />
+              <Input label={copy.email} type="email" name="email" autoComplete="email" maxLength={limits.email}
+                placeholder="email@example.com" {...fieldError("email")} />
+              <Input label={copy.city} name="city" autoComplete="address-level2" maxLength={limits.city} />
+              <Select label={t.contact.service} name="service" required options={options.service}
+                value={service} onChange={(event) => setService(event.target.value)} />
+              {training && (
+                <details className={styles.picker}>
+                  <summary>
+                    {copy.programs} · {programs.length || copy.choose}
+                    {programs.length > 0 && (
+                      <span>{catalog.filter(({ slug }) => programs.includes(slug)).map(({ title }) => title).join(" · ")}</span>
+                    )}
+                  </summary>
+                  <div>
+                    {catalog.map(({ slug, title }) => (
+                      <label key={slug}>
+                        <input type="checkbox" name="programs" value={slug} checked={programs.includes(slug)}
+                          onChange={(event) => setPrograms(event.target.checked
+                            ? [...programs, slug] : programs.filter((id) => id !== slug))} />
+                        {title}
+                      </label>
                     ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor={`${formId}-participants`} className={labelClass}>
-                    {t.contact.participants}
-                  </label>
-                  <input
-                    id={`${formId}-participants`}
-                    name="participants"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    step={1}
-                    required
-                    placeholder={t.contact.participantsPlaceholder}
-                    className={fieldClass}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor={`${formId}-ai-level`} className={labelClass}>
-                    {t.contact.aiLevel}
-                  </label>
-                  <select
-                    id={`${formId}-ai-level`}
-                    name="aiLevel"
-                    required
-                    defaultValue=""
-                    className={fieldClass}
-                  >
-                    <option value="" disabled>
-                      {t.contact.aiLevelPlaceholder}
-                    </option>
-                    {t.contact.aiLevelOptions.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor={`${formId}-format`} className={labelClass}>
-                    {t.contact.format}
-                  </label>
-                  <select
-                    id={`${formId}-format`}
-                    name="format"
-                    required
-                    defaultValue=""
-                    className={fieldClass}
-                  >
-                    <option value="" disabled>
-                      {t.contact.formatPlaceholder}
-                    </option>
-                    {t.contact.formatOptions.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label htmlFor={`${formId}-comment`} className={labelClass}>
-                    {t.contact.comment}
-                  </label>
-                  <textarea
-                    id={`${formId}-comment`}
-                    name="comment"
-                    rows={2}
-                    placeholder={t.contact.commentPlaceholder}
-                    className={fieldClass}
-                  />
-                </div>
-
-                <label className="flex items-start gap-3 text-sm leading-snug text-brand-muted sm:col-span-2">
-                  <input
-                    type="checkbox"
-                    name="consent"
-                    required
-                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-brand-blue focus:ring-brand-blue"
-                  />
-                  <span>
-                    {t.contact.consentBefore}{" "}
-                    <a
-                      href="/politika-konfidencialnosti.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-brand-blue underline-offset-2 hover:underline"
-                    >
-                      {t.contact.consentLink}
-                    </a>
-                    .
-                  </span>
-                </label>
-
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-teal px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-teal/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#009a93] sm:col-span-2 sm:w-auto"
-                >
-                  <WhatsAppIcon className="h-5 w-5" />
-                  {t.contact.submit}
-                </button>
-              </form>
-            </div>
+                  </div>
+                </details>
+              )}
+              {training && (
+                <Select label={copy.package} name="package" value={plan} onChange={(event) => setPlan(event.target.value)}
+                  placeholder={copy.undecided} options={packages.map((item) => ({ value: item, label: item }))} />
+              )}
+              {training && (
+                <Input label={t.contact.participants} name="participants" type="number" inputMode="numeric"
+                  required min={1} max={99999} placeholder={t.contact.participantsPlaceholder} {...fieldError("participants")} />
+              )}
+              <Select label={t.contact.aiLevel} labelClassName={!training ? styles.wide : undefined} name="aiLevel"
+                required={training} defaultValue="" options={options.aiLevel}
+                placeholder={t.contact.aiLevelPlaceholder} {...fieldError("aiLevel")} />
+              {training && (
+                <Select label={t.contact.format} name="format" required defaultValue="" options={options.format}
+                  placeholder={t.contact.formatPlaceholder} {...fieldError("format")} />
+              )}
+              <label className={styles.wide}>{t.contact.comment}
+                <textarea name="comment" rows={2} maxLength={limits.comment} placeholder={t.contact.commentPlaceholder} />
+              </label>
+              <label className={styles.consent}>
+                <input type="checkbox" name="consent" required {...fieldError("consent")} />
+                <span>{copy.consent}{" "}
+                  <a href={policyUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                    {t.contact.consentLink}
+                  </a>. *
+                </span>
+              </label>
+            </fieldset>
+            <p className="text-xs leading-relaxed text-slate-600">{copy.hint}</p>
+            {error && <p id={`${formId}-error`} role="alert" className="text-sm font-medium text-red-800">{copy.errors[error]}</p>}
+            {ready && <p role="status" className="text-sm font-medium text-teal-800">{copy.ready}</p>}
+            <button type="submit" disabled={pending} className={styles.submit}>
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
+              {pending ? copy.busy : ready ? copy.open : copy.prepare}
+            </button>
+          </Form>
+          <div>
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-widest text-slate-600">{t.contact.label}</h3>
+            <ContactDetails />
           </div>
         </div>
       </Container>

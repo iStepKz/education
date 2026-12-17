@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# iStep
 
-## Getting Started
+Публичный сайт [istep.kz](https://istep.kz) и локальная основа будущей образовательной платформы ТОО «iStep», Астана.
 
-First, run the development server:
+Рабочая ветка модернизации: `feature/istep-lms`. Опубликованная версия сайта остаётся на коммите `316c293`. Эта ветка не публикуется и не отправляется в удалённый репозиторий без отдельного решения владельца.
+
+## Запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Локальный просмотр: http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npx tsc --noEmit
+npm test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm test` не ходит во внешние сервисы и не применяет миграцию к реальной базе. Проверка публичных страниц требует уже запущенного локального сервера:
 
-## Learn More
+```bash
+node --test tests/public.smoke.mjs
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Что работает сейчас
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Главная страница, каталог из 15 корпоративных программ и отдельные страницы `/courses/[slug]`.
+- Русский, казахский и английский интерфейс. Язык задаётся cookie `istep-locale` и параметром `?lang=kk` или `?lang=en`.
+- Демонстрации и диагностика считаются в браузере на локальных данных.
+- Форма коммерческого предложения проверяется на сервере и открывает черновик WhatsApp. Отправка в мессенджер остаётся действием посетителя.
+- Закрытые модули выключены флагами в `lib/features.ts` и не показываются в навигации.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Что ещё не является продуктом
 
-## Deploy on Vercel
+Авторизация, личные кабинеты, видеокурсы, оплата, сертификаты, CRM и административная панель не реализованы как работающие разделы. Файл `db/migrations/001_foundation.sql` — черновик схемы для пустой базы. Его нельзя применять к действующей базе без отдельного решения.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Документы
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [MASTER_SPEC.md](MASTER_SPEC.md) — техническое задание
+- [ROADMAP.md](ROADMAP.md) — этапы
+- [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) — фактический статус
+- [ARCHITECTURE.md](ARCHITECTURE.md)
+- [DATABASE.md](DATABASE.md)
+- [SECURITY.md](SECURITY.md)
+- [PRIVACY.md](PRIVACY.md)
+- [BACKUP.md](BACKUP.md)
+- [INCIDENT_RESPONSE.md](INCIDENT_RESPONSE.md)
+- [DEPLOYMENT.md](DEPLOYMENT.md)
+- [ADMIN_GUIDE.md](ADMIN_GUIDE.md)
+- [CERTIFICATES_GUIDE.md](CERTIFICATES_GUIDE.md)
+- [PAYMENTS.md](PAYMENTS.md)
+- [.env.example](.env.example)
