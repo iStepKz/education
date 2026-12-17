@@ -1,4 +1,7 @@
+"use client";
+
 import { WHATSAPP_URL } from "@/lib/site";
+import { useI18n } from "./LocaleProvider";
 
 export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -21,12 +24,14 @@ export function WhatsAppLink({
   showLabel = false,
   label = "WhatsApp",
 }: WhatsAppLinkProps) {
+  const { t } = useI18n();
+
   return (
     <a
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Написать в WhatsApp на номер +7 (701) 807-97-71"
+      aria-label={t.whatsapp}
       className={className}
     >
       <WhatsAppIcon className={iconClassName} />

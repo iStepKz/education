@@ -1,7 +1,10 @@
+"use client";
+
+import { useI18n } from "./LocaleProvider";
 import { Button } from "./ui/Button";
 import { Container } from "./ui/Container";
 
-function HeroIllustration({ className = "" }: { className?: string }) {
+function HeroIllustration({ className = "", liveLabel }: { className?: string; liveLabel: string }) {
   return (
     <div className={`relative min-h-[22rem] w-full sm:min-h-[24rem] lg:min-h-[25rem] ${className}`}>
       <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-brand-blue-light via-white to-brand-teal-light shadow-2xl shadow-brand-blue/10" />
@@ -64,7 +67,7 @@ function HeroIllustration({ className = "" }: { className?: string }) {
 
         <div className="mt-3 flex items-end justify-between gap-3">
           <div className="rounded-2xl bg-gradient-to-r from-brand-blue to-brand-teal px-4 py-3 text-white shadow-xl">
-            <p className="text-sm font-bold tracking-wide sm:text-base">LIVE обучение</p>
+            <p className="text-sm font-bold tracking-wide sm:text-base">{liveLabel}</p>
           </div>
           <svg viewBox="0 0 120 80" className="h-16 w-24 shrink-0 text-brand-blue/30 sm:h-20 sm:w-28" aria-hidden>
             <polyline
@@ -84,6 +87,8 @@ function HeroIllustration({ className = "" }: { className?: string }) {
 }
 
 export function Hero() {
+  const { t } = useI18n();
+
   return (
     <section id="home" className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-28">
       <div className="pointer-events-none absolute inset-0">
@@ -96,26 +101,23 @@ export function Hero() {
           <div className="max-w-2xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-teal/20 bg-brand-teal-light/60 px-4 py-1.5 text-sm font-medium text-brand-teal">
               <span className="h-2 w-2 rounded-full bg-brand-teal animate-pulse" />
-              Практические интенсивы
+              {t.hero.badge}
             </div>
 
             <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
-              Искусственный интеллект и вайб-кодинг
+              {t.hero.title}
             </h1>
 
-            <p className="mt-6 text-lg leading-relaxed text-brand-muted sm:text-xl">
-              Корпоративное обучение искусственному интеллекту и вайб-кодингу для команд и
-              руководителей — очно в Астане и онлайн по всему миру.
-            </p>
+            <p className="mt-6 text-lg leading-relaxed text-brand-muted sm:text-xl">{t.hero.lead}</p>
 
             <div className="mt-10">
               <Button href="/#courses" variant="outline">
-                Наши услуги
+                {t.hero.cta}
               </Button>
             </div>
           </div>
 
-          <HeroIllustration className="mx-auto w-full max-w-lg" />
+          <HeroIllustration className="mx-auto w-full max-w-lg" liveLabel={t.hero.live} />
         </div>
       </Container>
     </section>

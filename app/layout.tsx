@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { LocaleProvider } from "./components/LocaleProvider";
 import { WhatsAppFloat } from "./components/WhatsAppLink";
+import { dictionaries, htmlLang, ogLocale } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { SITE_URL, siteName } from "@/lib/site";
 import "./globals.css";
 
@@ -14,44 +17,52 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "iStep — обучение ИИ и вайб-кодингу для бизнеса в Астане",
-    template: `%s — ${siteName}`,
-  },
-  icons: {
-    icon: [{ url: "/images/logo.png", type: "image/png" }],
-    apple: [{ url: "/images/logo.png", type: "image/png" }],
-  },
-  description:
-    "Обучение искусственному интеллекту и вайб-кодингу для сотрудников и руководителей. Корпоративные программы в Астане и онлайн по всему миру.",
-  openGraph: {
-    type: "website",
-    locale: "ru_KZ",
-    siteName,
-    images: [{ url: "/images/logo.png", alt: "iStep" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: ["/images/logo.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = dictionaries[locale];
 
-export default function RootLayout({
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: t.meta.homeTitle,
+      template: `%s — ${siteName}`,
+    },
+    icons: {
+      icon: [{ url: "/images/logo.png", type: "image/png" }],
+      apple: [{ url: "/images/logo.png", type: "image/png" }],
+    },
+    description: t.meta.layoutDescription,
+    openGraph: {
+      type: "website",
+      locale: ogLocale[locale],
+      siteName,
+      images: [{ url: "/images/logo.png", alt: "iStep" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["/images/logo.png"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+
   return (
-    <html lang="ru" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}>
+    <html lang={htmlLang[locale]} className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}>
       <body className="min-h-screen bg-white font-sans text-brand-navy">
-        {children}
-        <WhatsAppFloat />
+        <LocaleProvider locale={locale}>
+          {children}
+          <WhatsAppFloat />
+        </LocaleProvider>
       </body>
     </html>
   );

@@ -1,12 +1,11 @@
+"use client";
+
+import { useI18n } from "./LocaleProvider";
 import { Container } from "./ui/Container";
 import { SectionHeader } from "./ui/SectionHeader";
 
-const reasons = [
-  {
-    title: "Индивидуальный подход",
-    description:
-      "Адаптация под уровень участников и сферу деятельности заказчика, разбор реальных рабочих кейсов, менторство",
-    icon: (
+const reasonIcons = [
+  (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden>
         <path
           d="M12 2a5 5 0 015 5c0 2.5-1.5 4.5-3.5 5.5V14a2 2 0 002 2h1a2 2 0 012 2v1H6v-1a2 2 0 012-2h1a2 2 0 002-2v-1.5C8.5 11.5 7 9.5 7 7a5 5 0 015-5z"
@@ -15,12 +14,7 @@ const reasons = [
         />
       </svg>
     ),
-  },
-  {
-    title: "Актуальные технологии",
-    description:
-      "ChatGPT, Claude, Copilot, Cursor AI и другие инструменты — под реальные задачи ваших подразделений.",
-    icon: (
+  (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden>
         <path
           d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"
@@ -30,23 +24,13 @@ const reasons = [
         />
       </svg>
     ),
-  },
-  {
-    title: "Гибкий формат",
-    description:
-      "Очно в Астане, онлайн и гибридно по Казахстану. Формат, расписание и объём согласуем с заказчиком.",
-    icon: (
+  (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden>
         <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.5" />
         <path d="M3 10h18M8 2v4M16 2v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
-  },
-  {
-    title: "Сертификаты",
-    description:
-      "Официальные сертификаты iStep и помощь в подготовке к международным IT-сертификациям.",
-    icon: (
+  (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden>
         <path
           d="M12 15l-2 5 2-1 2 1-2-5zM7 4h10a2 2 0 012 2v8a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"
@@ -56,24 +40,21 @@ const reasons = [
         />
       </svg>
     ),
-  },
 ];
 
 export function WhyUs() {
+  const { t } = useI18n();
+
   return (
     <section id="about" className="bg-slate-50/80 py-20 lg:py-28">
       <Container>
-        <SectionHeader
-          label="О нас"
-          title="Почему выбирают iStep"
-          description="ТОО «iStep» — казахстанский центр обучения искусственному интеллекту, вайб-кодингу и цифровым навыкам для бизнеса. Проводим обучение для руководителей и сотрудников компаний в Астане и онлайн по всему миру."
-        />
+        <SectionHeader label={t.why.label} title={t.why.title} description={t.why.description} />
 
         <div className="grid gap-6 lg:grid-cols-4">
-          {reasons.map((item) => (
+          {t.why.reasons.map((item, index) => (
             <div key={item.title} className="flex flex-col gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-blue to-brand-teal text-white shadow-lg shadow-brand-blue/20">
-                {item.icon}
+                {reasonIcons[index]}
               </div>
               <div>
                 <h3 className="text-lg font-bold text-brand-navy">{item.title}</h3>
@@ -88,6 +69,8 @@ export function WhyUs() {
 }
 
 export function Corporate() {
+  const { t } = useI18n();
+
   return (
     <section
       id="corporate"
@@ -100,25 +83,18 @@ export function Corporate() {
               <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-teal">
                 B2B
               </p>
-              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Корпоративное обучение
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-slate-300">
-                Три направления: корпоративное обучение ИИ и вайб-кодингу, создание сайта и приложений
-                с SEO, ИИ-ассистенты по запросу.
-              </p>
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{t.corporate.title}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-300">{t.corporate.description}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {["Обучение ИИ", "Digital Marketing", "Вайб-кодинг", "ИИ-ассистенты"].map(
-                (item) => (
-                  <div
-                    key={item}
-                    className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-sm font-medium text-white backdrop-blur-sm"
-                  >
-                    {item}
-                  </div>
-                ),
-              )}
+              {t.corporate.chips.map((item) => (
+                <div
+                  key={item}
+                  className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-sm font-medium text-white backdrop-blur-sm"
+                >
+                  {item}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -128,64 +104,7 @@ export function Corporate() {
 }
 
 export function Team() {
-  const experts = [
-    {
-      role: "Корпоративный тренер по ИИ",
-      focus: "Управление данными и AI",
-      summary:
-        "Опыт в IT-архитектуре, управлении данными и цифровой трансформации. Проводит корпоративные программы по AI, промптингу и вайбкодингу для административно-управленческого персонала.",
-      competencies: [
-        "Генеративный ИИ и промптинг",
-        "Vibe-coding и прототипирование",
-        "Управление данными",
-        "IT-архитектура и трансформация",
-      ],
-      certifications: [
-        "Trainer for Artificial Intelligence (2026)",
-        "Astana IT University — вайбкодинг и AI для IT-подразделений",
-        "TOGAF · COBIT · PRINCE2 · ITIL · MCP",
-        "Диплом Astana IT University",
-      ],
-    },
-    {
-      role: "Эксперт цифрового развития",
-      focus: "Управление ИТ-проектами и бизнес-анализ",
-      summary:
-        "ИТ-руководитель с более 15-летним опытом внедрения проектов, включая международные ИТ-инициативы и менторство.",
-      competencies: [
-        "Project Management",
-        "Business Analysis",
-        "Data Analytics, AI, Vibe-coding",
-        "Career Transition & Reinvention",
-      ],
-      certifications: [
-        "IPMA Level C - Руководитель проектов",
-        "ITIL 4 Foundation",
-        "Certified Reinvention Practitioner (CRP)",
-        "Scrum Master",
-        "Диплом Московского Государственного Университета",
-        "Выпускница международной программы «Болашак»",
-      ],
-    },
-    {
-      role: "Эксперт по бизнес-аналитике",
-      focus: "Аналитика данных и автоматизация процессов",
-      summary:
-        "Специалист с более чем 12-летним опытом работы: анализ данных, моделирование бизнес-процессов, автоматизация отчётности в транспортной и логистической отрасли и работа с нейросетями. Опыт обучения сотрудников продвинутой работе с Excel и BI-инструментами.",
-      competencies: [
-        "Business Analysis и BPMN/UML",
-        "Power BI и Data Modeling",
-        "Оптимизация бизнес-процессов",
-        "Claude, Codex",
-      ],
-      certifications: [
-        "ITIL 4 Foundation — IT Service Management",
-        "Business Analysis Modeling Skills and Techniques",
-        "Power BI и Excel",
-        "Диплом Института Управления и Информационных Технологий РУТ",
-      ],
-    },
-  ];
+  const { t } = useI18n();
 
   return (
     <section
@@ -194,23 +113,21 @@ export function Team() {
     >
       <Container>
         <SectionHeader
-          label="Экспертиза"
-          title="Преподаватели и менторы"
-          description="Экспертный состав iStep — практикующие IT-специалисты с международными и национальными сертификатами, многолетним отраслевым опытом. Корпоративные тренеры, которые адаптируют сложные технологии под задачи бизнеса и обучают на реальных кейсах, с объяснениями на доступном языке."
+          label={t.team.label}
+          title={t.team.title}
+          description={t.team.description}
           className="!mb-5 lg:!mb-6"
         />
 
         <div className="mb-6">
           <div className="rounded-2xl border border-brand-teal/20 bg-brand-teal-light/40 px-6 py-4 text-center sm:px-8">
             <p className="text-xl font-bold text-brand-navy sm:text-2xl">&gt; 270</p>
-            <p className="mt-1 text-sm text-brand-muted">
-              сотрудников корпоративного сектора прошли обучение у нашей команды
-            </p>
+            <p className="mt-1 text-sm text-brand-muted">{t.team.stat}</p>
           </div>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-3 lg:gap-6">
-          {experts.map((expert) => (
+          {t.team.experts.map((expert) => (
             <article
               key={expert.role}
               className="flex flex-col rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-blue/5 lg:p-7"
@@ -224,7 +141,7 @@ export function Team() {
 
               <div className="mt-4">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-navy">
-                  Компетенции
+                  {t.team.competencies}
                 </p>
                 <ul className="space-y-0.5">
                   {expert.competencies.map((item) => (
@@ -238,7 +155,7 @@ export function Team() {
 
               <div className="mt-4 border-t border-slate-100 pt-4">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-navy">
-                  Сертификаты и обучение
+                  {t.team.certifications}
                 </p>
                 <ul className="space-y-1">
                   {expert.certifications.map((item) => (

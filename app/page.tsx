@@ -7,25 +7,29 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { JsonLd } from "./components/JsonLd";
+import { dictionaries } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/organization-schema";
 import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "iStep — обучение ИИ и вайб-кодингу для бизнеса в Астане",
-  },
-  description:
-    "Курсы ИИ в Астане и онлайн: обучение искусственному интеллекту и вайб-кодингу для бизнеса. Корпоративное обучение ИИ в Казахстане для команд и руководителей.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "iStep — обучение ИИ и вайб-кодингу для бизнеса в Астане",
-    description:
-      "Обучение искусственному интеллекту и вайб-кодингу для сотрудников и руководителей. Корпоративные программы в Астане и онлайн по всему миру.",
-    url: SITE_URL,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = dictionaries[await getLocale()];
+
+  return {
+    title: {
+      absolute: t.meta.homeTitle,
+    },
+    description: t.meta.homeDescription,
+    alternates: {
+      canonical: "/",
+    },
+    openGraph: {
+      title: t.meta.homeTitle,
+      description: t.meta.homeOgDescription,
+      url: SITE_URL,
+    },
+  };
+}
 
 export default function Home() {
   return (

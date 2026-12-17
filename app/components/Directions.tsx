@@ -1,80 +1,32 @@
+"use client";
+
 import Link from "next/link";
+import { useI18n } from "./LocaleProvider";
 import { Container } from "./ui/Container";
 import { SectionHeader } from "./ui/SectionHeader";
 
-type ServicePrice = {
-  amount: string;
-  note: string;
-};
-
-type Service = {
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  features: string[];
-  prices: ServicePrice[];
-  footnote?: string;
-  icon: string;
-  color: string;
-};
-
-const services: Service[] = [
-  {
-    number: "01",
-    title: "Обучение ИИ",
-    subtitle: "Корпоративный курс · 5–6 часов",
-    description: "ИИ и вайб-кодинг для специалистов: инструменты и практика на задачах компании.",
-    features: [
-      "ChatGPT, Claude, Copilot, Cursor AI и другие инструменты",
-      "Практика на кейсах заказчика и прототипы решений",
-    ],
-    prices: [{ amount: "от 80 000 ₸", note: "за 1 сотрудника онлайн, курс 5–6 часов" }],
-    icon: "AI",
-    color: "bg-brand-teal-light text-brand-teal",
-  },
-  {
-    number: "02",
-    title: "Создание сайта и приложений",
-    subtitle: "Сайт и продвижение",
-    description: "Разработка сайтов, приложений и SEO-продвижение.",
-    features: [
-      "Разработка сайта для продуктов и услуг",
-      "SEO-продвижение по согласованным направлениям",
-    ],
-    prices: [{ amount: "от 99 000 ₸", note: "сайт с SEO-продвижением" }],
-    icon: "Digital Marketing",
-    color: "bg-brand-blue-light text-brand-blue",
-  },
-  {
-    number: "03",
-    title: "ИИ-ассистенты по запросу",
-    subtitle: "Под задачу компании",
-    description:
-      "ИИ-ассистент под процесс заказчика: сценарий, источники и формат ответа согласуем отдельно.",
-    features: [
-      "Сценарий работы ассистента под задачу подразделения",
-      "Ответы по материалам, которые разрешит заказчик",
-      "Формат запуска согласуем отдельно",
-    ],
-    prices: [{ amount: "по запросу", note: "объём и срок — в предложении" }],
-    icon: "ИИ",
-    color: "bg-brand-teal-light text-brand-teal",
-  },
+const serviceStyle = [
+  { number: "01", color: "bg-brand-teal-light text-brand-teal" },
+  { number: "02", color: "bg-brand-blue-light text-brand-blue" },
+  { number: "03", color: "bg-brand-teal-light text-brand-teal" },
 ];
 
 export function Directions() {
+  const { t } = useI18n();
+
   return (
     <section id="courses" className="scroll-mt-32 bg-slate-50/80 py-10 sm:py-12 lg:py-14">
       <Container>
         <SectionHeader
-          title="Наши услуги"
-          description="Корпоративное обучение, сайты и ИИ-ассистенты — комплексное предложение iStep для бизнеса."
+          title={t.services.title}
+          description={t.services.description}
           className="!mb-8 lg:!mb-10"
         />
 
         <div className="grid gap-5 lg:grid-cols-3 lg:gap-6">
-          {services.map((item) => (
+          {t.services.items.map((item, index) => {
+            const style = serviceStyle[index];
+            return (
             <article
               key={item.title}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-teal/5 lg:rounded-3xl lg:p-6"
@@ -83,15 +35,15 @@ export function Directions() {
 
               <div className="relative mb-3 flex items-start justify-between gap-3">
                 <div
-                  className={`inline-flex items-center justify-center rounded-xl px-2 font-bold ${item.color} ${
-                    item.number === "02"
+                  className={`inline-flex items-center justify-center rounded-xl px-2 font-bold ${style.color} ${
+                    style.number === "02"
                       ? "min-h-10 max-w-[6rem] py-1.5 text-[8px] leading-snug text-center sm:text-[9px]"
                       : "h-10 min-w-10 text-[10px] sm:text-xs"
                   }`}
                 >
                   {item.icon}
                 </div>
-                <span className="text-xl font-bold text-brand-blue/15">{item.number}</span>
+                <span className="text-xl font-bold text-brand-blue/15">{style.number}</span>
               </div>
 
               <h3 className="relative text-base font-bold text-brand-navy lg:text-lg">{item.title}</h3>
@@ -110,32 +62,23 @@ export function Directions() {
               </ul>
 
               <div className="relative mt-4 space-y-2 border-t border-slate-100 pt-4">
-                {item.prices.map((price) => (
-                  <div key={price.note}>
-                    <p className="text-lg font-bold text-brand-navy">{price.amount}</p>
-                    <p className="text-xs text-brand-muted">{price.note}</p>
-                  </div>
-                ))}
+                <p className="text-lg font-bold text-brand-navy">{item.priceAmount}</p>
+                <p className="text-xs text-brand-muted">{item.priceNote}</p>
               </div>
 
-              {item.footnote && (
-                <p className="relative mt-3 text-[11px] leading-snug text-brand-muted/90 sm:text-xs">
-                  {item.footnote}
-                </p>
-              )}
-
-              {item.number === "01" && (
+              {style.number === "01" && (
                 <p className="relative mt-3">
                   <Link
                     href="/ai-vibe-coding-astana"
                     className="text-xs font-semibold text-brand-blue transition-colors hover:text-brand-teal sm:text-sm"
                   >
-                    Подробнее →
+                    {t.services.more}
                   </Link>
                 </p>
               )}
             </article>
-          ))}
+            );
+          })}
         </div>
       </Container>
     </section>

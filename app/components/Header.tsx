@@ -3,21 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { localeLabel, localeOrder } from "@/lib/i18n";
+import { useI18n } from "./LocaleProvider";
 import { Button } from "./ui/Button";
 import { Container } from "./ui/Container";
 
-const navLinks = [
-  { label: "Главная", href: "/#home" },
-  { label: "О нас", href: "/#about" },
-  { label: "Услуги", href: "/#courses" },
-  { label: "Корпоративное обучение", href: "/#corporate" },
-  { label: "Преподаватели и менторы", href: "/#team" },
-  { label: "Контакты", href: "/#contact" },
-];
-
 export function Header() {
+  const { locale, setLocale, t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navLinks = [
+    { label: t.nav.home, href: "/#home" },
+    { label: t.nav.about, href: "/#about" },
+    { label: t.nav.services, href: "/#courses" },
+    { label: t.nav.corporate, href: "/#corporate" },
+    { label: t.nav.team, href: "/#team" },
+    { label: t.nav.contacts, href: "/#contact" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
@@ -28,16 +30,25 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
+    if (!isOpen) return () => {
+      document.body.style.overflow = "";
+    };
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [isOpen]);
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "border-b border-slate-200/60 bg-white/80 shadow-sm backdrop-blur-xl"
+        isOpen || isScrolled
+          ? "border-b border-slate-200/60 bg-white shadow-sm"
           : "bg-white/70 shadow-sm backdrop-blur-md"
       }`}
     >
@@ -45,7 +56,7 @@ export function Header() {
         <div className="flex h-16 items-center gap-3 sm:h-[4.5rem]">
           <Link
             href="/#home"
-            className="relative z-10 inline-flex h-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white px-2.5 shadow-sm ring-1 ring-slate-100 sm:h-14 sm:px-3"
+            className="relative z-50 inline-flex h-12 min-w-0 shrink items-center justify-center overflow-hidden rounded-lg bg-white px-2 shadow-sm ring-1 ring-slate-100 sm:h-14 sm:shrink-0 sm:px-3"
             onClick={() => setIsOpen(false)}
           >
             <Image
@@ -53,7 +64,7 @@ export function Header() {
               alt="iStep"
               width={400}
               height={160}
-              className="h-10 w-auto max-h-full object-contain sm:h-12"
+              className="h-9 w-auto max-h-full max-w-[7.25rem] object-contain sm:h-12 sm:max-w-none"
               priority
             />
           </Link>
@@ -71,19 +82,38 @@ export function Header() {
               ))}
             </nav>
 
-            <div className="hidden lg:block">
+            <div className="hidden xl:block">
               <Button href="/#contact" variant="primary" className="px-3 py-1.5 text-xs">
-                Записаться
+                {t.nav.enroll}
               </Button>
+            </div>
+            <div
+              role="group"
+              aria-label={t.languageLabel}
+              className="relative z-50 flex items-center rounded-full border border-slate-200 bg-white p-0.5"
+            >
+              {localeOrder.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={locale === code}
+                  onClick={() => setLocale(code)}
+                  className={`rounded-full px-2 py-1 text-[11px] font-semibold tracking-wide transition-colors sm:px-2.5 sm:text-xs ${
+                    locale === code ? "bg-brand-navy text-white" : "text-slate-500 hover:text-brand-navy"
+                  }`}
+                >
+                  {localeLabel[code]}
+                </button>
+              ))}
             </div>
             <button
               type="button"
-              aria-label={isOpen ? "Закрыть меню" : "Открыть меню"}
+              aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={isOpen}
-              className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-navy transition-colors hover:bg-slate-50 lg:hidden"
+              className="relative z-50 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-navy transition-colors hover:bg-slate-50 xl:hidden"
               onClick={() => setIsOpen((prev) => !prev)}
             >
-            <span className="sr-only">Меню</span>
+            <span className="sr-only">{t.nav.menu}</span>
             <div className="flex w-5 flex-col gap-1.5">
               <span
                 className={`block h-0.5 w-full bg-current transition-all duration-300 ${
@@ -107,26 +137,26 @@ export function Header() {
       </Container>
 
       <div
-        className={`fixed inset-0 z-40 bg-white transition-all duration-300 lg:hidden ${
-          isOpen ? "visible opacity-100" : "invisible opacity-0"
+        className={`fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-white sm:top-[4.5rem] xl:hidden ${
+          isOpen ? "block" : "hidden"
         }`}
       >
-        <Container className="flex h-full flex-col justify-center pt-24">
-          <nav className="flex flex-col gap-2">
+        <Container className="flex flex-col gap-1 py-4 pb-8">
+          <nav className="flex flex-col">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-2xl px-4 py-4 text-2xl font-semibold text-brand-navy transition-colors hover:bg-brand-blue-light"
+                className="rounded-xl px-3 py-3 text-lg font-semibold leading-snug text-brand-navy transition-colors hover:bg-brand-blue-light"
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-8">
-            <Button href="/#contact" variant="primary" className="w-full">
-              Записаться
+          <div className="mt-3">
+            <Button href="/#contact" variant="primary" className="w-full" onClick={() => setIsOpen(false)}>
+              {t.nav.enroll}
             </Button>
           </div>
         </Container>
