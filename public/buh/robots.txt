@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Language variants use ?lang=ru|en|kk (synced with the on-page switcher)
+Sitemap: https://gaukharbekenova.github.io/buh/sitemap.xml

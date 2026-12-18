@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://gaukharbekenova.github.io/buh/?lang=ru</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gaukharbekenova.github.io/buh/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gaukharbekenova.github.io/buh/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://gaukharbekenova.github.io/buh/?lang=kk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gaukharbekenova.github.io/buh/?lang=ru" />
+  </url>
+  <url>
+    <loc>https://gaukharbekenova.github.io/buh/?lang=en</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gaukharbekenova.github.io/buh/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gaukharbekenova.github.io/buh/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://gaukharbekenova.github.io/buh/?lang=kk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gaukharbekenova.github.io/buh/?lang=ru" />
+  </url>
+  <url>
+    <loc>https://gaukharbekenova.github.io/buh/?lang=kk</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gaukharbekenova.github.io/buh/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gaukharbekenova.github.io/buh/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://gaukharbekenova.github.io/buh/?lang=kk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gaukharbekenova.github.io/buh/?lang=ru" />
+  </url>
+  <url>
+    <loc>https://gaukharbekenova.github.io/buh/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gaukharbekenova.github.io/buh/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gaukharbekenova.github.io/buh/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://gaukharbekenova.github.io/buh/?lang=kk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gaukharbekenova.github.io/buh/?lang=ru" />
+  </url>
+  <url>
+    <loc>https://gaukharbekenova.github.io/buh/assets/docs/politika-konfidencialnosti.pdf</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
