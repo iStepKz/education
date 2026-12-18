@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["pg", "@node-rs/argon2", "@electric-sql/pglite"],
   async headers() {
     return [
       {

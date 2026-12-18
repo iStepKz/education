@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { htmlLang, localeLabel } from "@/lib/i18n";
+import { accountCopy } from "@/lib/i18n/account";
 import { navigationLocales } from "@/lib/i18n/navigation";
 import { withLocale } from "@/lib/seo";
 import { siteName } from "@/lib/site";
@@ -12,8 +13,9 @@ import { useI18n } from "./LocaleProvider";
 import { Navigation, ProposalLink } from "./Navigation";
 import styles from "./Shell.module.css";
 
-export function Header() {
+export function Header({ accountEnabled = false, signedIn = false }: { accountEnabled?: boolean; signedIn?: boolean }) {
   const { locale, setLocale, t } = useI18n();
+  const account = accountCopy[locale];
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -45,6 +47,11 @@ export function Header() {
             ))}
           </div>
           <Accessibility />
+          {accountEnabled && (
+            <Link href={signedIn ? "/dashboard" : "/login"} className={styles.accountLink}>
+              {signedIn ? account.cabinet : account.login}
+            </Link>
+          )}
           <ProposalLink />
         </div>
       </div>

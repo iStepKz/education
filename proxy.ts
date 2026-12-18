@@ -15,6 +15,7 @@ export function proxy(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
+    "connect-src 'self'",
     "font-src 'self'",
     "base-uri 'none'",
     "object-src 'none'",
@@ -28,5 +29,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/courses/:path*", "/ai-vibe-coding-astana"],
+  matcher: ["/", "/courses/:path*", "/ai-vibe-coding-astana", "/login", "/login/:path*", "/register", "/forgot-password", "/reset-password", "/verify-email", "/dashboard", "/dashboard/:path*", "/admin", "/admin/:path*"],
 };

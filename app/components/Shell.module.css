@@ -62,6 +62,17 @@
 .footerLogo img { width: 100%; height: auto; }
 .actions { gap: clamp(4px, .6vw, 10px); margin-left: auto; }
 
+.accountLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  border-radius: 999px;
+  color: var(--brand-navy);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
 .languages {
   padding: 2px;
   background: #f0f5fa;

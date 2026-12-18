@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { CoursePage } from "../components/CoursePage";
 import { JsonLd } from "../components/JsonLd";
+import { lmsAvailable } from "@/lib/auth/ready";
+import { currentSession } from "@/lib/auth/session";
+import { features } from "@/lib/features";
 import { dictionaries } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getOrganizationJsonLd, getOrganizationProviderReference } from "@/lib/organization-schema";
@@ -55,7 +58,7 @@ export default async function AiVibeCodingAstanaPage() {
     <>
       <JsonLd data={getOrganizationJsonLd(locale)} />
       <JsonLd data={courseJsonLd} />
-      <CoursePage />
+      <CoursePage accountEnabled={features().lms} signedIn={Boolean(features().lms && lmsAvailable() ? await currentSession() : null)} />
     </>
   );
 }

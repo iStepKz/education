@@ -9,13 +9,13 @@ import { useI18n } from "./LocaleProvider";
 import { Container } from "./ui/Container";
 import { SectionHeader } from "./ui/SectionHeader";
 
-export function CoursePage() {
+export function CoursePage({ accountEnabled = false, signedIn = false }: { accountEnabled?: boolean; signedIn?: boolean }) {
   const { locale, t } = useI18n();
   const course = t.course;
 
   return (
     <>
-      <Header />
+      <Header accountEnabled={accountEnabled} signedIn={signedIn} />
       <main>
         <section className="bg-gradient-to-b from-brand-blue-light/40 to-white pt-28 pb-12 sm:pt-32 sm:pb-16">
           <Container>

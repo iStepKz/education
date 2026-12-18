@@ -5,6 +5,8 @@ import { Catalog } from "./components/Catalog";
 import { Diagnostics } from "./components/Diagnostics";
 import { Demos } from "./components/Demos";
 import { getPrograms } from "@/lib/catalog";
+import { lmsAvailable } from "@/lib/auth/ready";
+import { currentSession } from "@/lib/auth/session";
 import { features } from "@/lib/features";
 import { pageMetadata } from "@/lib/seo";
 import { Footer } from "./components/Footer";
@@ -30,13 +32,14 @@ export default async function Home() {
   const flags = features();
   const locale = await getLocale();
   const programs = getPrograms(locale);
+  const session = flags.lms && lmsAvailable() ? await currentSession() : null;
   return (
     <>
       <JsonLd data={getOrganizationJsonLd(locale)} />
       <JsonLd data={getWebSiteJsonLd()} />
       <JsonLd data={getCourseListJsonLd(locale)} />
       <JsonLd data={getFaqJsonLd(locale)} />
-      <Header />
+      <Header accountEnabled={flags.lms} signedIn={Boolean(session)} />
       <main>
         <Hero programCount={programs.length} demosEnabled={flags.demos} />
         {flags.demos && <Demos />}

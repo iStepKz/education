@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local LMS database and development mail outbox
+.data/
+
 # vercel
 .vercel
 

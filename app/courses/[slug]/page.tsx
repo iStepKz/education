@@ -6,6 +6,9 @@ import { Footer } from "@/app/components/Footer";
 import { Header } from "@/app/components/Header";
 import { JsonLd } from "@/app/components/JsonLd";
 import { Container } from "@/app/components/ui/Container";
+import { lmsAvailable } from "@/lib/auth/ready";
+import { currentSession } from "@/lib/auth/session";
+import { features } from "@/lib/features";
 import { getCatalogLabels, getPrograms } from "@/lib/catalog";
 import { getCurriculum } from "@/lib/catalog/curriculum";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -90,7 +93,7 @@ export default async function CoursePage(props: PageProps) {
       <JsonLd data={getOrganizationJsonLd(locale)} />
       <JsonLd data={course} />
       <JsonLd data={breadcrumbList} />
-      <Header />
+      <Header accountEnabled={features().lms} signedIn={Boolean(features().lms && lmsAvailable() ? await currentSession() : null)} />
       <main>
         <section className={styles.hero} aria-labelledby="course-title">
           <Container>
